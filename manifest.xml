@@ -3,11 +3,11 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
   xsi:type="MailApp">
-  <Id>2ed2ccf1-d9b9-4a80-b062-f68b7e153230</Id>
-  <Version>0.1.0.0</Version>
-  <ProviderName>Vognsen &amp; Co</ProviderName>
+  <Id>__ADDIN_ID__</Id>
+  <Version>0.2.0.0</Version>
+  <ProviderName>Peaknet.dk</ProviderName>
   <DefaultLocale>da-DK</DefaultLocale>
-  <DisplayName DefaultValue="Vognsen Assistent (Copilot)"/>
+  <DisplayName DefaultValue="__ADDIN_NAME__"/>
   <Description DefaultValue="Få et sprogligt forslag til den markerede tekst i din mail."/>
   <IconUrl DefaultValue="__ADDIN_ORIGIN__/icons/icon-64.png"/>
   <HighResolutionIconUrl DefaultValue="__ADDIN_ORIGIN__/icons/icon-128.png"/>
@@ -74,10 +74,10 @@
         <bt:Url id="TaskPane.Url" DefaultValue="__ADDIN_ORIGIN__/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="Assistant.Label" DefaultValue="Vognsen Assistent (Copilot)"/>
+        <bt:String id="Assistant.Label" DefaultValue="__ADDIN_NAME__"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="Assistant.Description" DefaultValue="Åbn Vognsen Assistent for at forbedre markeret tekst i en mailkladde."/>
+        <bt:String id="Assistant.Description" DefaultValue="Åbn Peaknet Assistent for at forbedre markeret tekst i en mailkladde."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

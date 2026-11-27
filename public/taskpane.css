@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #172d28;
-  background: #f8f6ee;
+  color: #10243b;
+  background: #f3f7fb;
 }
 
 * { box-sizing: border-box; }
@@ -13,14 +13,16 @@ body { margin: 0; }
   align-items: center;
   gap: 12px;
   padding: 15px 20px;
-  background: #10382c;
-  color: #fff8e5;
-  font: 600 1.2rem Georgia, serif;
+  background: #102e50;
+  color: #ffffff;
+  font: 600 1.2rem system-ui, sans-serif;
 }
 
 main { padding: 24px 20px; }
-.version { padding: 0 20px 16px; color: #4c635b; font-size: 0.75rem; }
-h1 { margin: 0 0 12px; font: 600 2rem/1.1 Georgia, serif; }
+.version { padding: 0 20px 16px; color: #405870; font-size: 0.75rem; }
+.version button { display: block; margin-top: 10px; }
+.version button[hidden] { display: none; }
+h1 { margin: 0 0 12px; font: 600 2rem/1.1 system-ui, sans-serif; }
 p { margin: 0 0 16px; line-height: 1.5; }
 h2 { margin: 0 0 8px; font-size: 0.875rem; }
 
@@ -28,15 +30,15 @@ button {
   border: 1px solid transparent;
   border-radius: 5px;
   padding: 10px 14px;
-  background: #10382c;
-  color: #fff8e5;
+  background: #102e50;
+  color: #ffffff;
   font: inherit;
   font-weight: 650;
   cursor: pointer;
 }
 
-button:focus-visible { outline: 2px solid #22644d; outline-offset: 3px; }
-button:hover:not(:disabled) { background: #205642; }
+button:focus-visible { outline: 2px solid #1364ac; outline-offset: 3px; }
+button:hover:not(:disabled) { background: #214b78; }
 button:disabled { opacity: 0.62; cursor: default; }
 .layout-option { display: flex; align-items: baseline; gap: 6px; margin: 0 0 16px; }
 #status { margin: 12px 0; font-size: 0.875rem; }
@@ -46,12 +48,12 @@ button:disabled { opacity: 0.62; cursor: default; }
 .text-box {
   margin-bottom: 12px;
   padding: 14px;
-  border: 1px solid #c4c9ba;
+  border: 1px solid #c9d7e5;
   border-radius: 5px;
-  background: #fffdf6;
+  background: #ffffff;
 }
 
 .text-box p, #revision { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 #revision > :not(:last-child) { margin-bottom: 0.75em; }
 #revision ul { margin: 0; padding-left: 1.4em; }
-.suggestion { border-color: #a7b8a9; background: #edf3e9; }
+.suggestion { border-color: #a6c5e0; background: #eaf3fb; }

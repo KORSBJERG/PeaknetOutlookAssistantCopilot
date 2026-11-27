@@ -1,3 +1,6 @@
+import { copilotRewrite } from "./copilot.js";
+import { initializeCopilot } from "./copilot-auth.js";
+
 const preview = document.querySelector("#preview");
 const apply = document.querySelector("#apply");
 const comparison = document.querySelector("#comparison");
@@ -5,6 +8,13 @@ const status = document.querySelector("#status");
 const layout = document.querySelector("#layout");
 const revisionOutput = document.querySelector("#revision");
 let suggestion;
+let rewrite;
+
+if (document.body.dataset.channel === "dev") {
+  const reload = document.querySelector("#reload");
+  reload.hidden = false;
+  reload.addEventListener("click", () => window.location.reload());
+}
 
 function officeCall(invoke) {
   return new Promise((resolve, reject) => {
@@ -76,22 +86,14 @@ async function showSuggestion() {
     const withLayout = layout.checked;
     const html = withLayout && item.body?.getTypeAsync &&
       (await officeCall((done) => item.body.getTypeAsync(done))) === Office.CoercionType.Html;
-    const response = await fetch("/api/rewrite", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: original, ...(withLayout && { layout: true }) }),
-    }).catch(() => {
-      throw new Error("Der er ingen forbindelse til Vognsen Assistent. Prøv igen.");
-    });
-    const result = await response.json().catch(() => null);
-    if (!response.ok || typeof result?.text !== "string") {
-      throw new Error(result?.error || "Forslaget kunne ikke hentes. Prøv igen.");
-    }
-    const formatted = html ? renderLayout(result.text) : null;
-    suggestion = { item, original, revision: result.text, html: formatted?.innerHTML };
+    if (original.length > 8_000) throw new Error("Markér højst 8.000 tegn ad gangen.");
+    const revision = await rewrite(original, { layout: withLayout });
+    if (revision.length > 16_000) throw new Error("Forslaget var for langt. Markér et kortere afsnit.");
+    const formatted = html ? renderLayout(revision) : null;
+    suggestion = { item, original, revision, html: formatted?.innerHTML };
     document.querySelector("#original").textContent = original;
     if (formatted) revisionOutput.replaceChildren(...formatted.childNodes);
-    else revisionOutput.textContent = result.text;
+    else revisionOutput.textContent = revision;
     comparison.hidden = false;
     status.textContent = "Læs forslaget, før du vælger at erstatte teksten.";
   } catch (error) {
@@ -126,9 +128,15 @@ function connect() {
     status.textContent = "Forbindelsen til Outlook kunne ikke oprettes.";
     return;
   }
-  Office.onReady(({ host }) => {
+  Office.onReady(async ({ host }) => {
     if (host !== Office.HostType.Outlook || !Office.context.mailbox.item?.getSelectedDataAsync) {
-      status.textContent = "Åbn Vognsen Assistent fra en mailkladde i Outlook.";
+      status.textContent = "Åbn Peaknet Assistent fra en mailkladde i Outlook.";
+      return;
+    }
+    try {
+      rewrite = copilotRewrite({ getAccessToken: await initializeCopilot() });
+    } catch (error) {
+      status.textContent = error.message;
       return;
     }
     preview.addEventListener("click", showSuggestion);

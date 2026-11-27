@@ -3,3 +3,5 @@
 node_modules/
 
 vognsen-copilot-pilot.xml
+
+dist/

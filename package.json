@@ -1,15 +1,22 @@
 {
   "name": "peaknet-outlook-assistant-copilot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "test": "node --test",
-    "setup:local": "bash scripts/setup-local.sh"
+    "setup:local": "bash scripts/setup-local.sh",
+    "build": "esbuild scripts/msal.js --bundle --format=esm --minify --outfile=dist/msal.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js"
   },
   "dependencies": {
-    "@azure/msal-node": "7.2.3"
+    "@azure/msal-browser": "5.30.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }
