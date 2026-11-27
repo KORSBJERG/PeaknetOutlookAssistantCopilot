@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vognsen Assistent</title>
+  <link rel="stylesheet" href="/taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script type="module" src="/taskpane.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <img src="/icons/icon-64.png" width="38" height="38" alt="">
+    <span>Vognsen &amp; Co</span>
+  </header>
+  <main>
+    <h1>Gør min mail bedre</h1>
+    <p>Markér den tekst i mailen, du vil forbedre. Kun den markerede tekst sendes til Microsoft 365 Copilot, når du vælger Se forslag.</p>
+    <label class="layout-option"><input id="layout" type="checkbox" disabled> Tilføj afsnit og punkter, hvor det passer</label>
+    <button id="preview" type="button" disabled>Se forslag</button>
+    <p id="status" role="status" aria-live="polite">Forbinder til Outlook…</p>
+    <section id="comparison" aria-label="Sammenlign tekster" hidden>
+      <div class="text-box">
+        <h2>Din tekst</h2>
+        <p id="original"></p>
+      </div>
+      <div class="text-box suggestion">
+        <h2>Forslag</h2>
+        <div id="revision"></div>
+      </div>
+      <button id="apply" type="button">Erstat markeret tekst</button>
+    </section>
+  </main>
+  <footer class="version">Copilot-pilot · Version __APP_VERSION__</footer>
+</body>
+</html>

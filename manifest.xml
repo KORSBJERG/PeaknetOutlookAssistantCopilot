@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xsi:type="MailApp">
+  <Id>2ed2ccf1-d9b9-4a80-b062-f68b7e153230</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>Vognsen &amp; Co</ProviderName>
+  <DefaultLocale>da-DK</DefaultLocale>
+  <DisplayName DefaultValue="Vognsen Assistent (Copilot)"/>
+  <Description DefaultValue="Få et sprogligt forslag til den markerede tekst i din mail."/>
+  <IconUrl DefaultValue="__ADDIN_ORIGIN__/icons/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="__ADDIN_ORIGIN__/icons/icon-128.png"/>
+  <SupportUrl DefaultValue="https://peaknet.dk/"/>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="__ADDIN_ORIGIN__/taskpane.html"/>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.3">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="TaskPane.Url"/>
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="Vognsen.Group">
+                <Label resid="Assistant.Label"/>
+                <Control xsi:type="Button" id="Vognsen.Assistant">
+                  <Label resid="Assistant.Label"/>
+                  <Supertip>
+                    <Title resid="Assistant.Label"/>
+                    <Description resid="Assistant.Description"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="TaskPane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="__ADDIN_ORIGIN__/icons/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="__ADDIN_ORIGIN__/icons/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="__ADDIN_ORIGIN__/icons/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="TaskPane.Url" DefaultValue="__ADDIN_ORIGIN__/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Assistant.Label" DefaultValue="Vognsen Assistent (Copilot)"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Assistant.Description" DefaultValue="Åbn Vognsen Assistent for at forbedre markeret tekst i en mailkladde."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
