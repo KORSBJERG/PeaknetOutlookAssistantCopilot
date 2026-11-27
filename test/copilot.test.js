@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { test } from "node:test";
 import { copilotRewrite } from "../public/copilot.js";
+import graphScopes from "../graph-scopes.json" with { type: "json" };
 import { createApp, readConfig } from "../server.js";
 
 const graph = "https://graph.microsoft.com/beta/copilot/conversations";
@@ -33,7 +34,7 @@ test("development and tenant manifests use distinct app identities", async (t) =
   assert.ok(devManifest.includes(`${origin}/taskpane.html`));
   assert.ok(hostedManifest.includes(`${hostedOrigin}/taskpane.html`));
   assert.notEqual(devManifest.match(/<Id>(.*?)<\/Id>/)[1], hostedManifest.match(/<Id>(.*?)<\/Id>/)[1]);
-  assert.deepEqual(await (await fetch(`${tenant}/config.json`)).json(), { tenantId, clientId });
+  assert.deepEqual(await (await fetch(`${tenant}/config.json`)).json(), { tenantId, clientId, graphScopes });
   const pane = await fetch(`${tenant}/taskpane.html`);
   assert.equal(pane.headers.get("cache-control"), "no-store");
   assert.match(await pane.text(), /Version 0.2.0/);

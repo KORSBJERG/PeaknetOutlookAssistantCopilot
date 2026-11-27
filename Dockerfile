@@ -10,7 +10,7 @@ FROM node:24-bookworm-slim
 WORKDIR /app
 ENV ADDIN_CHANNEL=tenant ADDIN_HOST=0.0.0.0 PORT=8080
 COPY --chown=node:node --from=build /app/dist ./dist
-COPY --chown=node:node package.json server.js manifest.xml ./
+COPY --chown=node:node package.json graph-scopes.json server.js manifest.xml ./
 COPY --chown=node:node public ./public
 USER node
 EXPOSE 8080

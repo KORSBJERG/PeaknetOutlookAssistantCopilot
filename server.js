@@ -2,6 +2,7 @@ import { createServer as createHttpServer } from "node:http";
 import { createServer as createHttpsServer } from "node:https";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import graphScopes from "./graph-scopes.json" with { type: "json" };
 import appPackage from "./package.json" with { type: "json" };
 
 const channels = {
@@ -46,11 +47,15 @@ export function readConfig(env) {
   return { origin: origin.origin, channel, tenantId, clientId };
 }
 
-export async function createApp({ origin, channel, tenantId, clientId, tls }) {
-  const manifest = (await readFile(new URL("./manifest.xml", import.meta.url), "utf8"))
+export async function renderManifest({ origin, channel }) {
+  return (await readFile(new URL("./manifest.xml", import.meta.url), "utf8"))
     .replaceAll("__ADDIN_ORIGIN__", origin)
     .replace("__ADDIN_ID__", channels[channel].id)
     .replaceAll("__ADDIN_NAME__", channels[channel].name);
+}
+
+export async function createApp({ origin, channel, tenantId, clientId, tls }) {
+  const manifest = await renderManifest({ origin, channel });
   const handler = async (req, res) => {
     const path = req.url?.split("?")[0];
     if (req.method !== "GET" && req.method !== "HEAD") {
@@ -60,7 +65,7 @@ export async function createApp({ origin, channel, tenantId, clientId, tls }) {
       if (path === "/manifest.xml") {
         send(req, res, 200, "application/xml; charset=utf-8", manifest);
       } else if (path === "/config.json") {
-        send(req, res, 200, "application/json; charset=utf-8", JSON.stringify({ tenantId, clientId }));
+        send(req, res, 200, "application/json; charset=utf-8", JSON.stringify({ tenantId, clientId, graphScopes }));
       } else if (publicFiles.has(path)) {
         const asset = path === "/vendor/msal.js" ? "./dist/msal.js" : `./public${path}`;
         const file = await readFile(new URL(asset, import.meta.url));

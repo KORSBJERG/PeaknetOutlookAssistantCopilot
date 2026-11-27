@@ -5,3 +5,6 @@ node_modules/
 vognsen-copilot-pilot.xml
 
 dist/
+
+/peaknet-assistent-dev.xml
+/peaknet-assistent-tenant.xml

@@ -4,6 +4,27 @@ En Peaknet.dk-brandet skriveassistent til Microsoft 365 Copilot. Markér tekst i
 
 Appen bruger Outlooks **Nested App Authentication (NAA)** til at logge den aktuelle bruger ind med Microsoft. Panelet kalder Microsoft Graph direkte med brugerens delegerede token. Den statiske server modtager hverken mailtekst eller brugertokens. Microsoft 365 Copilot Chat API er i preview og kræver en Microsoft 365 Copilot-licens pr. bruger. Brug Outlook på web eller en opdateret klient med NAA-understøttelse.
 
+## Opsæt med PowerShell
+
+Åbn PowerShell 7 i repositoryets rod. Installér Microsoft Graph-modulet én gang, hvis du mangler det. Du kan se de planlagte Entra-indstillinger, før du anvender dem.
+
+```powershell
+Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
+./scripts/Set-PeaknetEntraApp.ps1
+$ids = ./scripts/Set-PeaknetEntraApp.ps1 -Apply
+```
+
+`-Apply` logger ind mod `peaknet.dk` med `Application.ReadWrite.All`. Scriptet opretter eller genbruger sin appregistrering og tilføjer de nødvendige SPA broker-URI'er og delegerede rettigheder. Brug `-ClientId` for at genbruge en bestemt eksisterende single-tenant appregistrering og `-HostedOrigin` for at tilføje den faktiske HTTPS-vært til tenant-udgaven. Giv administratorsamtykke under **Appregistreringer → Peaknet Assistent til Outlook → API permissions** efter scriptet. Hvis du genbrugte en registrering med et andet navn, skal du finde den på dens client-id.
+
+Kør derefter den lokale opsætning. På Windows kan du tilføje `-TrustCertificate` for at importere det lokale, offentlige udviklingscertifikat i din egen certifikattillid. Scriptet bruger Node.js 24 og Git for Windows med Bash og OpenSSL.
+
+```powershell
+./scripts/Initialize-PeaknetOutlook.ps1 -TenantId $ids.TenantId -ClientId $ids.ClientId
+npm run dev
+```
+
+Den lokale opsætning installerer pakker, bygger loginbiblioteket, gemmer Entra-id'erne i `.env` og genererer `peaknet-assistent-dev.xml`. Upload XML-filen én gang via [Mine tilføjelsesprogrammer](https://aka.ms/olksideload) i testpostkassen. Åbn derefter **Peaknet Assistent (Udvikling)** i en kladde.
+
 ## Microsoft Entra i peaknet.dk
 
 1. Opret en **Appregistrering** med kontotypen **Kun konti i denne organisationsmappe**. Gem **Directory (tenant) ID** og **Application (client) ID**. Hvis du genbruger appregistreringen fra device code-piloten, er det de samme id'er.
@@ -57,7 +78,7 @@ På Windows kan `npm ci`, `npm run build` og `npm run dev` køres i PowerShell. 
 
    Byg imaget med `docker build -t peaknet-assistent .`. Containeren lytter på HTTP-port 8080 bag hostens HTTPS-terminering. Hvis buildmiljøet bruger en intern TLS-proxy, kan du montere dens betroede CA-fil med `--secret id=build_ca,src=/sti/til/ca.pem`. På en Node-host kan du bruge `npm ci && npm run build`, sætte miljøvariablerne og starte med `npm start`. Sæt `ADDIN_HOST=0.0.0.0`, hvis hosten kræver det. Brug den faktiske HTTPS-adresse i `ADDIN_ORIGIN`.
 
-2. Hent `/manifest.xml` fra den hostede adresse. Det genererede tenant-manifest hedder **Peaknet Assistent** og har sit eget id, så det kan være installeret ved siden af udviklingsudgaven.
+2. Hent `/manifest.xml` fra den hostede adresse, eller kør `npm run manifest` med tenantens miljøvariabler for at skrive `peaknet-assistent-tenant.xml`. Det genererede tenant-manifest hedder **Peaknet Assistent** og har sit eget id, så det kan være installeret ved siden af udviklingsudgaven.
 3. Gå til [Microsoft 365 Administration](https://admin.microsoft.com/) → **Indstillinger → Integrerede apps → Upload brugerdefinerede apps**. Upload XML-manifestet, tildel det først til en testbruger eller pilotgruppe, og vælg udrulning. [Microsofts vejledning til central udrulning](https://learn.microsoft.com/microsoft-365/admin/manage/centralized-deployment-of-add-ins)
 4. Åbn en ny kladde i Outlook på web som den tildelte bruger. Test først med syntetisk tekst som *kan i levere fredag? prisen er 18.500 kr. hvis vi bestiller inden onsdag.* Kontrollér forslaget, layoutet og indsættelsen.
 
